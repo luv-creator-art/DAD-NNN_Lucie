@@ -9,6 +9,11 @@ J'ai résumé à quoi servent tous les éléments DCGAN-Pytorch que j'ai téléc
 ![Logo Markdown](img/agrandissement.png)
 ![Logo Markdown](img/DCGAN_Schema.jpg)
 
+Ensuite j'ai recadré l'ensemble de mes images de gribouillis pour qu'il n'y ai pas trop de vide et je les ai mise dans data. Puis j'ai fait la fiche de configuration en reprenant la base de la config celeb.
+
+![Logo Markdown](img/ficheconfiggribouillis.png)
+
+
 ### 27/11/2026
 
 Je commece par me renseigner sur les GAN en suivant la vidéo 
