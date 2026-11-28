@@ -2,6 +2,13 @@
 
 ## Gribouillis
 
+### 28/11/2026
+
+J'ai résumé à quoi servent tous les éléments DCGAN-Pytorch que j'ai téléchargé sur le Github de akansh12 pour bien comprendre comment marche le tout. 
+![Logo Markdown](img/DCGAN_explication.jpeg)
+![Logo Markdown](img/agrandissement.png)
+![Logo Markdown](img/DCGAN_Schema.jpg)
+
 ### 27/11/2026
 
 Je commece par me renseigner sur les GAN en suivant la vidéo 
