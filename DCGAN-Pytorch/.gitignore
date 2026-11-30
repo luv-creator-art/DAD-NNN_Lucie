@@ -1,8 +1,3 @@
-# Ignore all image files
-*.jpg
-*.png
-*.jpeg
-
 # Ignore pycharm and system files
 .DS_Store
 *.idea
