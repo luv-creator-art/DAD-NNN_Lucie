@@ -4,6 +4,7 @@
 
 ### 30/11/2026 
 J'ai commencé par lancer l'entraînement 
+
 <img src="img/30Nov_entrainement.png" alt="Logo Markdown" width="400">
 
 Chaque planche contient 100 gribouillis inventés, chaque dessin est crée à partir de 100 nombres tirés au hasard.
@@ -34,8 +35,11 @@ J'observe que le faussaire à appris rapidement que c'est un trait vertical au c
 ### 28/11/2026
 
 J'ai résumé à quoi servent tous les éléments DCGAN-Pytorch que j'ai téléchargé sur le Github de akansh12 pour bien comprendre comment marche le tout. 
+
 <img src="img/DCGAN_explication.jpeg" alt="Logo Markdown" width="300">
+
 <img src="img/agrandissement.png" alt="Logo Markdown" width="400">
+
 <img src="img/DCGAN_Schema.jpg" alt="Logo Markdown" width="400">
 
 Ensuite j'ai recadré l'ensemble de mes images de gribouillis pour qu'il n'y ai pas trop de vide et je les ai mise dans data. Puis j'ai fait la fiche de configuration en reprenant la base de la config celeb.
