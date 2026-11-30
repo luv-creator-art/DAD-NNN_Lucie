@@ -82,8 +82,8 @@ def train(args):
                                                      map_location=device))
         
     # Specify training parameters
-    optimizer_generator = Adam(generator.parameters(), lr=train_config['lr'], betas=(0.5, 0.999))
-    optimizer_discriminator = Adam(discriminator.parameters(), lr=train_config['lr'], betas=(0.5, 0.999))
+    optimizer_generator = Adam(generator.parameters(), lr=train_config['lr_generator'], betas=(0.5, 0.999))
+    optimizer_discriminator = Adam(discriminator.parameters(), lr=train_config['lr_discriminator'], betas=(0.5, 0.999))
     
     # Criterion is bcewithlogits hence no sigmoid in discriminator
     criterion = torch.nn.BCEWithLogitsLoss()
