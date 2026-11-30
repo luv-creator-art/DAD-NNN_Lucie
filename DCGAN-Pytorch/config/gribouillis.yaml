@@ -1,7 +1,7 @@
 dataset_params:
   im_path: 'data/gribouillis'   # le dossier où sont mes gribouillis
   im_ext : 'jpg'
-  im_channels : 3
+  im_channels : 1
   im_size : 64
   name : 'celeb'
 
@@ -18,11 +18,11 @@ model_params:
   discriminator_paddings: [ 1,1,1,1,0 ]
 
 train_params:
-  task_name: 'task_gribouillis'   # le nom du dossier des résultats
+  task_name: 'task_gribouillis_nb'   # le nom du dossier des résultats en noir et blanc
   batch_size: 64
-  num_epochs: 200                 # l'IA regarde les images du data 200 fois (j'en ai peu donc j'ai augmenté la fréquence)
+  num_epochs: 1000                 # l'IA regarde les images du data 1000 fois (j'en ai peu donc j'ai augmenté la fréquence)
   num_samples : 100
   num_grid_rows : 10
-  save_sample_steps : 20          # on enregistre la progression plus souvent car il y a peu d'etapes
-  lr: 0.0005
-  ckpt_name: 'gribouillis_ckpt.pth'   # le nom du fichier où l'IA garde ce qu'elle a appris
+  save_sample_steps : 50          # on enregistre la progression plus souvent car il y a peu d'etapes
+  lr: 0.0002 # je ralentis l'apprentissage 
+  ckpt_name: 'gribouillis_nb_ckpt.pth'   # le nom du fichier où l'IA garde ce qu'elle a appris
