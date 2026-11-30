@@ -40,9 +40,13 @@ class CelebDataset(Dataset):
     
     def __getitem__(self, index):
         im = Image.open(self.images[index])
+        if self.im_channels == 1:
+            im = im.convert('L')
         im_tensor = torchvision.transforms.Compose([
             torchvision.transforms.Resize(self.im_size),
             torchvision.transforms.CenterCrop(self.im_size),
+            torchvision.transforms.RandomHorizontalFlip(),
+            torchvision.transforms.RandomAffine(degrees=10, translate=(0.05, 0.05), scale=(0.9, 1.1), fill=255),
             torchvision.transforms.ToTensor(),
         ])(im)
         im.close()
