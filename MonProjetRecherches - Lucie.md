@@ -31,6 +31,7 @@ J'observe que le faussaire à appris rapidement que c'est un trait vertical au c
 <img src="DCGAN-Pytorch/task_gribouillis/samples/18.png" alt="Logo Markdown" width="400">
 <img src="DCGAN-Pytorch/task_gribouillis/samples/19.png" alt="Logo Markdown" width="400">
 
+je vais faire des petits ajustements tel que mettre en noir et blanc, entrainer plus longtemps pour que le faussaire s'améliore et varier les dessins pour pas que ce soit toujours vertical
 
 ### 28/11/2026
 
