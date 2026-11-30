@@ -70,8 +70,9 @@ Plus simplement il a utilisé des réseaux plus petits, des lots de 14 images, e
 Pourquoi ? Le modèle initial était très gros par rapport aux 70 dessins. Le réduire devait limiter sa tendance à mémoriser les images. Les lots de 14 évitaient qu’un tout petit lot de 6 images soit traité à la fin de chaque époque.
 
 Résultat : le discriminateur reconnaissait encore très facilement les vraies images. Cet essai montrait qu’il fallait aussi agir sur la vitesse à laquelle il apprend.
-<img src="img/30Nov_planche-test1_1.jpg" alt="Logo Markdown" width="500">
-<img src="img/30Nov_planche-test1_2.jpg" alt="Logo Markdown" width="500">
+
+<img src="img/30Nov_planche-test1_1.jpg" alt="Logo Markdown" width="900">
+<img src="img/30Nov_planche-test1_2.jpg" alt="Logo Markdown" width="900">
 
 ESSAI 2 : À la suite de ces indicateurs, il a conservé les changements précédents, puis :
 - créé un nouveau dossier task_gribouillis_nb_test2, pour que cet essai reparte sans les poids du premier ;
@@ -85,8 +86,8 @@ Pourquoi ? Pour donner plus de temps au générateur avant que le discriminateur
 
 Résultat : le discriminateur dominait moins, et les traits produits variaient davantage. Mais les dessins restent surtout verticaux : le problème n’est donc pas entièrement résolu.
 
-<img src="img/30Nov_planche-test2_1.jpg" alt="Logo Markdown" width="500">
-<img src="img/30Nov_planche-test2_2.jpg" alt="Logo Markdown" width="500">
+<img src="img/30Nov_planche-test2_1.jpg" alt="Logo Markdown" width="900">
+<img src="img/30Nov_planche-test2_2.jpg" alt="Logo Markdown" width="800">
 
 ### 28/11/2026
 
