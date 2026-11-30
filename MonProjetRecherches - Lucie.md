@@ -32,6 +32,57 @@ J'observe que le faussaire à appris rapidement que c'est un trait vertical au c
 <img src="DCGAN-Pytorch/task_gribouillis/samples/19.png" alt="Logo Markdown" width="400">
 
 je vais faire des petits ajustements tel que mettre en noir et blanc, entrainer plus longtemps pour que le faussaire s'améliore et varier les dessins pour pas que ce soit toujours vertical
+il repart de 0 pour apprendre en noir et blanc et fait 1000 tours
+
+<img src="DCGAN-Pytorch//task_gribouillis_nb/samples/0.png" alt="Logo Markdown" width="400">
+<img src="DCGAN-Pytorch//task_gribouillis_nb/samples/1.png" alt="Logo Markdown" width="400">
+<img src="DCGAN-Pytorch//task_gribouillis_nb/samples/2.png" alt="Logo Markdown" width="400">
+<img src="DCGAN-Pytorch//task_gribouillis_nb/samples/3.png" alt="Logo Markdown" width="400">
+<img src="DCGAN-Pytorch//task_gribouillis_nb/samples/4.png" alt="Logo Markdown" width="400">
+<img src="DCGAN-Pytorch//task_gribouillis_nb/samples/5.png" alt="Logo Markdown" width="400">
+<img src="DCGAN-Pytorch//task_gribouillis_nb/samples/6.png" alt="Logo Markdown" width="400">
+<img src="DCGAN-Pytorch//task_gribouillis_nb/samples/7.png" alt="Logo Markdown" width="400">
+<img src="DCGAN-Pytorch//task_gribouillis_nb/samples/8.png" alt="Logo Markdown" width="400">
+<img src="DCGAN-Pytorch//task_gribouillis_nb/samples/9.png" alt="Logo Markdown" width="400">
+<img src="DCGAN-Pytorch//task_gribouillis_nb/samples/10.png" alt="Logo Markdown" width="400">
+<img src="DCGAN-Pytorch//task_gribouillis_nb/samples/11.png" alt="Logo Markdown" width="400">
+<img src="DCGAN-Pytorch//task_gribouillis_nb/samples/12.png" alt="Logo Markdown" width="400">
+
+J'observe que tous les gribouillages sont fouillis grisés ça marche pas bien.
+
+J'ai donc décidé d'utiliser Copilot sur Vscode pour m'aider.
+Il a fait 2 essais différents 
+
+ESSAI 1: dans un premier temps il a 
+- les canaux du générateur : [1024, 512, 256, 128] → [256, 128, 64, 32]
+- ceux du discriminateur : [128, 256, 512, 1024] → [32, 64, 128, 256]
+- batch_size : 64 → 14 — ainsi, les 70 images forment cinq lots complets par époque
+- num_epochs : 1000 → 300
+- save_sample_steps : 50 → 20
+- task_name : nouveau dossier
+task_gribouillis_nb_test1, pour ne pas reprendre les anciens checkpoints
+- il a gardé le taux d’apprentissage commun à 0.0002, puis lancé l’entraînement. 
+
+Il s’est terminé, mais les indicateurs montraient encore un discriminateur dominant : à la dernière époque, ses prédictions moyennes étaient 0,90 pour les vraies images et 0,14 pour les images générées
+
+Plus simplement il a utilisé des réseaux plus petits, des lots de 14 images, et arrêté l’essai après 300. Il a aussi créé le dossier task_gribouillis_nb_test1 pour ne pas repartir des anciens poids.
+
+Pourquoi ? Le modèle initial était très gros par rapport aux 70 dessins. Le réduire devait limiter sa tendance à mémoriser les images. Les lots de 14 évitaient qu’un tout petit lot de 6 images soit traité à la fin de chaque époque.
+
+Résultat : le discriminateur reconnaissait encore très facilement les vraies images. Cet essai montrait qu’il fallait aussi agir sur la vitesse à laquelle il apprend.
+
+
+ESSAI 2 : À la suite de ces indicateurs, il a conservé les changements précédents, puis :
+- créé un nouveau dossier task_gribouillis_nb_test2, pour que cet essai reparte sans les poids du premier ;
+- ajouté dans le YAML deux taux distincts : lr_generator: 0.0002 et lr_discriminator: 0.00005 ;
+- modifié tools/train.py pour que chaque optimiseur lise son taux propre.
+il a relancé 300 tours. À la fin, les prédictions moyennes étaient 0,67 pour les images réelles et 0,30 pour les générées : le discriminateur dominait moins. La dernière planche est samples/74.png.
+
+En gros il a gardé les réglages de l’essai 1, mais ralenti l’apprentissage du discriminateur : 0.00005 au lieu du taux du générateur, 0.0002. Il a modifié config/gribouillis.yaml et tools/train.py pour utiliser deux taux différents. Le nouvel essai a utilisé le dossier task_gribouillis_nb_test2.
+
+Pourquoi ? Pour donner plus de temps au générateur avant que le discriminateur ne devienne trop fort.
+
+Résultat : le discriminateur dominait moins, et les traits produits variaient davantage. Mais les dessins restent surtout verticaux : le problème n’est donc pas entièrement résolu.
 
 ### 28/11/2026
 
