@@ -10,26 +10,26 @@ J'ai commencé par lancer l'entraînement
 Chaque planche contient 100 gribouillis inventés, chaque dessin est crée à partir de 100 nombres tirés au hasard.
 J'observe que le faussaire à appris rapidement que c'est un trait vertical au centre sur fond clair, mais il met presque que du vertical étant donné qu'il y en a beaucoup dans mon dataset, l'ia met un peu de temps à comprendre qu'il faut passer en noir et blanc et c'est flou.
 
-<img src="DCGAN-Pytorch/task_gribouillis/samples/0.png" alt="Logo Markdown" width="200">
-<img src="DCGAN-Pytorch/task_gribouillis/samples/1.png" alt="Logo Markdown" width="200">
-<img src="DCGAN-Pytorch/task_gribouillis/samples/2.png" alt="Logo Markdown" width="200">
-<img src="DCGAN-Pytorch/task_gribouillis/samples/3.png" alt="Logo Markdown" width="200">
-<img src="DCGAN-Pytorch/task_gribouillis/samples/4.png" alt="Logo Markdown" width="200">
-<img src="DCGAN-Pytorch/task_gribouillis/samples/5.png" alt="Logo Markdown" width="200">
-<img src="DCGAN-Pytorch/task_gribouillis/samples/6.png" alt="Logo Markdown" width="200">
-<img src="DCGAN-Pytorch/task_gribouillis/samples/7.png" alt="Logo Markdown" width="200">
-<img src="DCGAN-Pytorch/task_gribouillis/samples/8.png" alt="Logo Markdown" width="200">
-<img src="DCGAN-Pytorch/task_gribouillis/samples/9.png" alt="Logo Markdown" width="200">
-<img src="DCGAN-Pytorch/task_gribouillis/samples/10.png" alt="Logo Markdown" width="200">
-<img src="DCGAN-Pytorch/task_gribouillis/samples/11.png" alt="Logo Markdown" width="200">
-<img src="DCGAN-Pytorch/task_gribouillis/samples/12.png" alt="Logo Markdown" width="200">
-<img src="DCGAN-Pytorch/task_gribouillis/samples/13.png" alt="Logo Markdown" width="200">
-<img src="DCGAN-Pytorch/task_gribouillis/samples/14.png" alt="Logo Markdown" width="200">
-<img src="DCGAN-Pytorch/task_gribouillis/samples/15.png" alt="Logo Markdown" width="200">
-<img src="DCGAN-Pytorch/task_gribouillis/samples/16.png" alt="Logo Markdown" width="200">
-<img src="DCGAN-Pytorch/task_gribouillis/samples/17.png" alt="Logo Markdown" width="200">
-<img src="DCGAN-Pytorch/task_gribouillis/samples/18.png" alt="Logo Markdown" width="200">
-<img src="DCGAN-Pytorch/task_gribouillis/samples/19.png" alt="Logo Markdown" width="200">
+<img src="DCGAN-Pytorch/task_gribouillis/samples/0.png" alt="Logo Markdown" width="400">
+<img src="DCGAN-Pytorch/task_gribouillis/samples/1.png" alt="Logo Markdown" width="400">
+<img src="DCGAN-Pytorch/task_gribouillis/samples/2.png" alt="Logo Markdown" width="400">
+<img src="DCGAN-Pytorch/task_gribouillis/samples/3.png" alt="Logo Markdown" width="400">
+<img src="DCGAN-Pytorch/task_gribouillis/samples/4.png" alt="Logo Markdown" width="400">
+<img src="DCGAN-Pytorch/task_gribouillis/samples/5.png" alt="Logo Markdown" width="400">
+<img src="DCGAN-Pytorch/task_gribouillis/samples/6.png" alt="Logo Markdown" width="400">
+<img src="DCGAN-Pytorch/task_gribouillis/samples/7.png" alt="Logo Markdown" width="400">
+<img src="DCGAN-Pytorch/task_gribouillis/samples/8.png" alt="Logo Markdown" width="400">
+<img src="DCGAN-Pytorch/task_gribouillis/samples/9.png" alt="Logo Markdown" width="400">
+<img src="DCGAN-Pytorch/task_gribouillis/samples/10.png" alt="Logo Markdown" width="400">
+<img src="DCGAN-Pytorch/task_gribouillis/samples/11.png" alt="Logo Markdown" width="400">
+<img src="DCGAN-Pytorch/task_gribouillis/samples/12.png" alt="Logo Markdown" width="400">
+<img src="DCGAN-Pytorch/task_gribouillis/samples/13.png" alt="Logo Markdown" width="400">
+<img src="DCGAN-Pytorch/task_gribouillis/samples/14.png" alt="Logo Markdown" width="400">
+<img src="DCGAN-Pytorch/task_gribouillis/samples/15.png" alt="Logo Markdown" width="400">
+<img src="DCGAN-Pytorch/task_gribouillis/samples/16.png" alt="Logo Markdown" width="400">
+<img src="DCGAN-Pytorch/task_gribouillis/samples/17.png" alt="Logo Markdown" width="400">
+<img src="DCGAN-Pytorch/task_gribouillis/samples/18.png" alt="Logo Markdown" width="400">
+<img src="DCGAN-Pytorch/task_gribouillis/samples/19.png" alt="Logo Markdown" width="400">
 
 
 ### 28/11/2026
@@ -66,6 +66,7 @@ et je l'ai mis dans mon dossier GitHub. J'ai préparé un environnement (un doss
 ma prochaine étape est d'adapter le code de la vidéo pour lire mes propres images au lieu des chiffres et lancer le premier entraînement. Je pourrai ensuite comparer les gribouillis inventés par mon IA avec ceux de ChatGPT, Copilot, Gemini et Meta AI, et avec les vrais
 
 J'ai également complété ma base de données avec de nouveaux gribouillages j'en ai récolté 40 en gardant la même méthode du bonneteau. 
+
 <img src="img/27Nov_chaeryoung_gribouillis.jpg" alt="Logo Markdown" width="500">
 <img src="img/27Nov_margot_gribouillis.jpg" alt="Logo Markdown" width="500">
 <img src="img/27Nov_seryoung_gribouillis.jpg" alt="Logo Markdown" width="500">
