@@ -2,16 +2,45 @@
 
 ## Gribouillis
 
+### 30/11/2026 
+J'ai commencé par lancer l'entraînement 
+<img src="img/30Nov_entrainement.png" alt="Logo Markdown" width="400">
+
+Chaque planche contient 100 gribouillis inventés, chaque dessin est crée à partir de 100 nombres tirés au hasard.
+J'observe que le faussaire à appris rapidement que c'est un trait vertical au centre sur fond clair, mais il met presque que du vertical étant donné qu'il y en a beaucoup dans mon dataset, l'ia met un peu de temps à comprendre qu'il faut passer en noir et blanc et c'est flou.
+
+<img src="DCGAN-Pytorch/task_gribouillis/samples/0.png" alt="Logo Markdown" width="200">
+<img src="DCGAN-Pytorch/task_gribouillis/samples/1.png" alt="Logo Markdown" width="200">
+<img src="DCGAN-Pytorch/task_gribouillis/samples/2.png" alt="Logo Markdown" width="200">
+<img src="DCGAN-Pytorch/task_gribouillis/samples/3.png" alt="Logo Markdown" width="200">
+<img src="DCGAN-Pytorch/task_gribouillis/samples/4.png" alt="Logo Markdown" width="200">
+<img src="DCGAN-Pytorch/task_gribouillis/samples/5.png" alt="Logo Markdown" width="200">
+<img src="DCGAN-Pytorch/task_gribouillis/samples/6.png" alt="Logo Markdown" width="200">
+<img src="DCGAN-Pytorch/task_gribouillis/samples/7.png" alt="Logo Markdown" width="200">
+<img src="DCGAN-Pytorch/task_gribouillis/samples/8.png" alt="Logo Markdown" width="200">
+<img src="DCGAN-Pytorch/task_gribouillis/samples/9.png" alt="Logo Markdown" width="200">
+<img src="DCGAN-Pytorch/task_gribouillis/samples/10.png" alt="Logo Markdown" width="200">
+<img src="DCGAN-Pytorch/task_gribouillis/samples/11.png" alt="Logo Markdown" width="200">
+<img src="DCGAN-Pytorch/task_gribouillis/samples/12.png" alt="Logo Markdown" width="200">
+<img src="DCGAN-Pytorch/task_gribouillis/samples/13.png" alt="Logo Markdown" width="200">
+<img src="DCGAN-Pytorch/task_gribouillis/samples/14.png" alt="Logo Markdown" width="200">
+<img src="DCGAN-Pytorch/task_gribouillis/samples/15.png" alt="Logo Markdown" width="200">
+<img src="DCGAN-Pytorch/task_gribouillis/samples/16.png" alt="Logo Markdown" width="200">
+<img src="DCGAN-Pytorch/task_gribouillis/samples/17.png" alt="Logo Markdown" width="200">
+<img src="DCGAN-Pytorch/task_gribouillis/samples/18.png" alt="Logo Markdown" width="200">
+<img src="DCGAN-Pytorch/task_gribouillis/samples/19.png" alt="Logo Markdown" width="200">
+
+
 ### 28/11/2026
 
 J'ai résumé à quoi servent tous les éléments DCGAN-Pytorch que j'ai téléchargé sur le Github de akansh12 pour bien comprendre comment marche le tout. 
-![Logo Markdown](img/DCGAN_explication.jpeg)
-![Logo Markdown](img/agrandissement.png)
-![Logo Markdown](img/DCGAN_Schema.jpg)
+<img src="img/DCGAN_explication.jpeg" alt="Logo Markdown" width="300">
+<img src="img/agrandissement.png" alt="Logo Markdown" width="400">
+<img src="img/DCGAN_Schema.jpg" alt="Logo Markdown" width="400">
 
 Ensuite j'ai recadré l'ensemble de mes images de gribouillis pour qu'il n'y ai pas trop de vide et je les ai mise dans data. Puis j'ai fait la fiche de configuration en reprenant la base de la config celeb.
 
-![Logo Markdown](img/ficheconfiggribouillis.png)
+<img src="img/ficheconfiggribouillis.png" alt="Logo Markdown" width="400">
 
 
 ### 27/11/2026
@@ -26,17 +55,17 @@ J'ai dans le terminal de vscode installé Python et Git, puis j'ai récupéré l
 
 et je l'ai mis dans mon dossier GitHub. J'ai préparé un environnement (un dossier .venv) pour que tout ce que j'installe reste dans cette boite et installé PyTorch qui est un outil qui sert à entraîner et fabriquer mon IA (Outil crée par metaIA) pour m'eviter de faire les calculs moi meme . 
 
-![Logo Markdown](img/27Nov_terminalGAN_1.png)
-![Logo Markdown](img/27Nov_terminalGAN_2.png)
-![Logo Markdown](img/27Nov_terminalGAN_3.png)
+<img src="img/27Nov_terminalGAN_1.png" alt="Logo Markdown" width="400">
+<img src="img/27Nov_terminalGAN_2.png" alt="Logo Markdown" width="400">
+<img src="img/27Nov_terminalGAN_3.png" alt="Logo Markdown" width="400">
 
 ma prochaine étape est d'adapter le code de la vidéo pour lire mes propres images au lieu des chiffres et lancer le premier entraînement. Je pourrai ensuite comparer les gribouillis inventés par mon IA avec ceux de ChatGPT, Copilot, Gemini et Meta AI, et avec les vrais
 
 J'ai également complété ma base de données avec de nouveaux gribouillages j'en ai récolté 40 en gardant la même méthode du bonneteau. 
-![Logo Markdown](img/27Nov_chaeryoung_gribouillis.jpg)
-![Logo Markdown](img/27Nov_margot_gribouillis.jpg)
-![Logo Markdown](img/27Nov_seryoung_gribouillis.jpg)
-![Logo Markdown](img/27Nov_sonia_gribouillis.jpg)
+<img src="img/27Nov_chaeryoung_gribouillis.jpg" alt="Logo Markdown" width="500">
+<img src="img/27Nov_margot_gribouillis.jpg" alt="Logo Markdown" width="500">
+<img src="img/27Nov_seryoung_gribouillis.jpg" alt="Logo Markdown" width="500">
+<img src="img/27Nov_sonia_gribouillis.jpg" alt="Logo Markdown" width="500">
 
 ### 25/11/2026
 
@@ -78,10 +107,10 @@ L'activité est trop présente visuellement, trop difficile et trop courte. Il f
 **Prochaine étape :** Tester d'autres activités 
 Comparer les séries entre elles.
 
-![Logo Markdown](img/24Nov_1.jpeg)
-![Logo Markdown](img/24Nov_nolan_gribouillis.jpg)
-![Logo Markdown](img/24Nov_thalie_gribouillis.jpg)
-![Logo Markdown](img/24Nov_robin_gribouillis.jpg)
+<img src="img/24Nov_1.jpeg" alt="Logo Markdown" width="300">
+<img src="img/24Nov_nolan_gribouillis.jpg" alt="Logo Markdown" width="500">
+<img src="img/24Nov_thalie_gribouillis.jpg" alt="Logo Markdown" width="500">
+<img src="img/24Nov_robin_gribouillis.jpg" alt="Logo Markdown" width="500">
 
 ### 23/11
 -Def Gribouillis synonyme Sténographie Écriture asémique Gribouillage Graphe Griffonner 
