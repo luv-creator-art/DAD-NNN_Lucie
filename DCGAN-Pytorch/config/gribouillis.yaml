@@ -7,22 +7,23 @@ dataset_params:
 
 model_params:
   latent_dim : 100
-  generator_channels : [ 1024, 512, 256, 128 ]
+  generator_channels : [ 256, 128, 64, 32 ]
   generator_kernels : [ 4,4,4,4,4 ]
   generator_strides : [ 2,2,2,2,2 ]
   generator_paddings : [ 0,1,1,1,1 ]
   generator_output_paddings : [ 0,0,0,0,0 ]
-  discriminator_channels: [ 128, 256, 512, 1024 ]
+  discriminator_channels: [ 32, 64, 128, 256 ]
   discriminator_kernels: [ 4,4,4,4,4 ]
   discriminator_strides: [ 2,2,2,2,2 ]
   discriminator_paddings: [ 1,1,1,1,0 ]
 
 train_params:
-  task_name: 'task_gribouillis_nb'   # le nom du dossier des résultats en noir et blanc
-  batch_size: 64
-  num_epochs: 1000                 # l'IA regarde les images du data 1000 fois (j'en ai peu donc j'ai augmenté la fréquence)
+  task_name: 'task_gribouillis_nb_test2'   # deuxième essai avec un discriminateur ralenti
+  batch_size: 14
+  num_epochs: 300
   num_samples : 100
   num_grid_rows : 10
-  save_sample_steps : 50          # on enregistre la progression plus souvent car il y a peu d'etapes
-  lr: 0.0002 # je ralentis l'apprentissage 
+  save_sample_steps : 20
+  lr_generator: 0.0002
+  lr_discriminator: 0.00005
   ckpt_name: 'gribouillis_nb_ckpt.pth'   # le nom du fichier où l'IA garde ce qu'elle a appris
