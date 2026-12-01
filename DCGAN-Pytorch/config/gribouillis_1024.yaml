@@ -1,0 +1,30 @@
+dataset_params:
+  im_path: 'data/gribouillis'
+  im_ext: 'jpg'
+  im_channels: 1
+  im_size: 1024  # Résolution native des images générées.
+  name: 'celeb'
+
+model_params:
+  latent_dim: 100
+  # Neuf étapes d'agrandissement, de 1x1 à 1024x1024.
+  generator_channels: [512, 512, 512, 256, 128, 64, 32, 16]
+  generator_kernels: [4, 4, 4, 4, 4, 4, 4, 4, 4]
+  generator_strides: [2, 2, 2, 2, 2, 2, 2, 2, 2]
+  generator_paddings: [0, 1, 1, 1, 1, 1, 1, 1, 1]
+  generator_output_paddings: [0, 0, 0, 0, 0, 0, 0, 0, 0]
+  # Neuf étapes de réduction, de 1024x1024 à une prédiction.
+  discriminator_channels: [32, 64, 128, 256, 512, 512, 512, 512]
+  discriminator_kernels: [4, 4, 4, 4, 4, 4, 4, 4, 4]
+  discriminator_strides: [2, 2, 2, 2, 2, 2, 2, 2, 2]
+  discriminator_paddings: [1, 1, 1, 1, 1, 1, 1, 1, 0]
+
+train_params:
+  task_name: 'task_gribouillis_nb_1024'  # Dossier séparé de l'essai 128x128.
+  batch_size: 2  # Petit lot pour limiter l'utilisation mémoire à haute résolution.
+  num_epochs: 600
+  num_samples: 1
+  save_sample_steps: 140  # Environ une sauvegarde toutes les 4 époques.
+  lr_generator: 0.0002
+  lr_discriminator: 0.00005
+  ckpt_name: 'gribouillis_nb_ckpt.pth'
