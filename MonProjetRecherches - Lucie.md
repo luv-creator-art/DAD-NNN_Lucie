@@ -23,6 +23,11 @@ je trouve que l’augmentation de taille et le format individuel fonctionnent ma
 
 <img src="img/1Dec_plancheseule_1.jpg" alt="Logo Markdown" width="400">
 <img src="img/1Dec_plancheseule_2.jpg" alt="Logo Markdown" width="400"><img src="img/1Dec_plancheseule_3.jpg" alt="Logo Markdown" width="400">
+
+je vais augmenter encore la résolution 
+ça ne marche pas 
+<img src="DCGAN-Pytorch//task_gribouillis_nb_1024/samples/10.png" alt="Logo Markdown" width="400"><img src="DCGAN-Pytorch/task_gribouillis_nb_1024/samples/11.png" alt="Logo Markdown" width="400">
+
 ### 30/11/2026 
 J'ai commencé par lancer l'entraînement 
 
