@@ -4,7 +4,6 @@ import argparse
 import yaml
 import numpy as np
 import torchvision
-from torchvision.utils import make_grid
 from tqdm import tqdm
 from torch.optim import Adam
 from model.dcgan import Generator, Discriminator
@@ -12,7 +11,13 @@ from dataset.mnist_dataset import MnistDataset
 from dataset.celeb_dataset import CelebDataset
 from torch.utils.data import DataLoader
 
-device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
+if torch.cuda.is_available():
+    device = torch.device('cuda')
+# Sur Mac Apple Silicon, utiliser MPS si CUDA n'est pas disponible.
+elif hasattr(torch.backends, 'mps') and torch.backends.mps.is_available():
+    device = torch.device('mps')
+else:
+    device = torch.device('cpu')
 
 
 def train(args):
@@ -170,9 +175,9 @@ def infer(generated_sample_count, generator, train_config, model_config):
     with torch.no_grad():
         fake_im_noise = torch.randn((train_config['num_samples'], model_config['latent_dim']), device=device)
         fake_ims = generator(fake_im_noise)
-        fake_ims = (fake_ims + 1) / 2
-        grid = make_grid(fake_ims, nrow=train_config['num_grid_rows'])
-        img = torchvision.transforms.ToPILImage()(grid)
+        # Enregistrer l'image seule, sans la grille de plusieurs rendus.
+        fake_im = (fake_ims[0] + 1) / 2
+        img = torchvision.transforms.ToPILImage()(fake_im.cpu())
         if not os.path.exists(os.path.join(train_config['task_name'], 'samples')):
             os.mkdir(os.path.join(train_config['task_name'], 'samples'))
         img.save(os.path.join(train_config['task_name'], 'samples', '{}.png'.format(generated_sample_count)))
