@@ -2,6 +2,27 @@
 
 ## Gribouillis
 
+### 01/12/2026
+aujourd'hui je vais commenter un peu les codes pour bien comprendre à quoi chaque ligne correspond, également bien me renseigner sur les GAN. aspect theorique plus. 
+visuellement j'aimerais obtenir aussi des résultats de gribouillages plus net.
+reference anna ridler mosaic virus 2018
+trouver aussi une façon de coder
+
+GAN fait parti des modèles d'IA de deep learning (le programme apprend à partir de données) et plus précisement est un modèle génératif (autre modèles discriminatifs reconaissent une image et la classe sert par exemple pour reconnnaissance faciale...). GAN, Generative Adversarial Network, soit « réseau antagoniste génératif » fait affronter deux réseaux l'un contre l'autre. Gan c'est pas le nom de l'ia comme gemini par exemple c'est le nom de la famille d'ia/ méthode au même titre que les LLM contenant les ia gpt ou claude.
+Moi j'utilise un DCGAN, c'est un GAN dont les deux réseaux sont construits avec des couches convolutives. il recherche des correlations dans les images qu'il reçoit par paquet de pixel ? plus adapté aux images. Ce qui change entre les deux c'est la façon dont les deux réseaux traitent les images. dans dcgan le discriminateur analyse avec des convolutions, et le générateur fabrique aussi avec des convolutions. 
+les deux reseaux de neurones le générateur et le discriminateur qui sont l'IA et les apprentissages.
+
+je modifie mon code pour obtenir une image plus travaillée 
+Dans config/gribouillis.yaml, j’ai réglé la taille des images à 128 × 128, au lieu de 64 × 64. Images plus grandes.  
+
+J’ai aussi réglé l’entraînement sur 600 tour (1 tour = parcours le jeu de donné en entier 1 fois) et une seule image par sauvegarde. Le modèle garde le même lot de 14 images et les mêmes taux d’apprentissage qu’au test 2. Le nouvel entraînement repart de zéro, afin de préserver les anciens résultats car les changement du modèle 64 × 64 n'est pas directement compatibles avec la nouvelle architecture.
+Dans tools/train.py, j’ai remplacé la création d’une planche par l’enregistrement direct d’une image. J’ai également activé le GPU Apple MPS lorsqu’il est disponible, pour éviter de faire cet entraînement sur le processeur seul. Ça sert à faire faire une partie des calculs par la puce graphique du Mac, au lieu du processeur principal. Ça peut accélérer l’entraînement du modèle.
+
+On obtient 150 images une image est sauvegardée toutes les 20 étapes.
+je trouve que l’augmentation de taille et le format individuel fonctionnent mais les 600 époques n’ont pas suffi à rendre les dessins nettement plus aboutis 128 pixels ça reste petit 
+
+<img src="img/1Dec_plancheseule_1.jpg" alt="Logo Markdown" width="400">
+<img src="img/1Dec_plancheseule_2.jpg" alt="Logo Markdown" width="400"><img src="img/1Dec_plancheseule_3.jpg" alt="Logo Markdown" width="400">
 ### 30/11/2026 
 J'ai commencé par lancer l'entraînement 
 
