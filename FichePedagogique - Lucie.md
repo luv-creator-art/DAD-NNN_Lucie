@@ -35,18 +35,20 @@
 
 #### Sujet du projet
 
-- **Titre du projet :** Gribouillis
-- **Description du projet (environ 150 mots) :**
+- **Titre du projet :** Gribouillis GAN
+- **Description du projet (environ 150 mots) :** C'est une étude 
 
 #### Thématiques de recherche
 
-- **Thématiques que vous souhaitez explorer :**
+- **Thématiques que vous souhaitez explorer :** l'hybridation entre humain et numérique, une forme d'analyse poussée d'un élement simple ,absurde . IA comprendre comment elles sont faites, quels sont les enjeux, se positionner face à ça. Appétence pour le dessin calligraphique ou corporel. 
+
 - **Pourquoi cette thématique vous intéresse-t-elle ? (environ 100 mots) :**
+qu'est-ce que la machine retient et qu'est-ce qu'elle efface dans un jeu de données ? Je suis de plus en plus confrontée à l'IA au quotidien et le cours de narration numérique est pour moi un prétexte pour expérimenter cet outil et d'en voir les limites. Ce par quoi je suis attirée naturellement c'est la typographie, l'écriture et du coup ce qui en découle comme le gribouillis. Très vite l'idée m'est venue de confronter l'écriture manuscrite et le dessin à ces machines, pour observer ce qui se passe entre les deux l'évolution, l'hybridation, les mutations.
 
 #### Outils et techniques
 
-- **Outils que vous comptez utiliser (logiciels, langages de programmation, etc.) :**
-- **Techniques spécifiques que vous souhaitez maîtriser ou expérimenter :**
+- **Outils que vous comptez utiliser (logiciels, langages de programmation, etc.) :** GAN précisement DCGAN, python, javascript hmtl css ?
+- **Techniques spécifiques que vous souhaitez maîtriser ou expérimenter :** le deep learning 
 
 #### Références artistiques
 
