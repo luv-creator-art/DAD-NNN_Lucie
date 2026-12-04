@@ -3,6 +3,16 @@
 ## Gribouillis
 
 ### 04/12/2026
+Aujourd'hui je vais commencer à recolter des gribouillis numérique dans la continuité de mon travail de recherche. comme je le disais pour un potentiel deuxième projet, depuis que nous avons des ordinateurs en classe nous avons moins tendance à gribouiller. 
+mon projet 2 est de faire un petit programme qui enregistre les déplacements d'une souris d'ordinateur et les transforme en dessin j'aimerais que pendant qu'une personne utilise son ordinateur normalement le programme dessine en arrière-plan sans qu'elle y prête attention. et potentiellement le faire dessiner au plotteur pour ramener une matérialité à ce gribouilli ? 
+
+il faut que le programme marche dans le terminal de l'ordinateur si je réalise une version qui tourne dans le navigateur, ça dessine uniquement sur une page quand je suis dessus et si je la quitte ça n'enregistre plus.
+j'ai créé un nouvel environnement de travail (.venv) https://docs.python.org/fr/3/tutorial/venv.html pour installer deux outils python--> pynput sert à lire la position de la souris et pillow à dessiner l'image 
+lien de tuto : 
+-https://pillow.readthedocs.io/en/stable/reference/ImageDraw.html
+docu officielle de l'outil Imagedraw qui fait partie de Pillow
+-https://pynput.readthedocs.io/en/stable/mouse.html
+docu officielle pynput l'outil qui lit la position de la souris
 
 ### 02/12/2026 
 Présentation de mon projet à la classe
