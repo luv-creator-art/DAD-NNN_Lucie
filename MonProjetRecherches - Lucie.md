@@ -2,6 +2,13 @@
 
 ## Gribouillis
 
+### 04/12/2026
+
+### 02/12/2026 
+Présentation de mon projet à la classe
+je dois bien faire attention à préciser directement que c'est un travail de recherches
+les références egalement !
+
 ### 01/12/2026
 aujourd'hui je vais commenter un peu les codes pour bien comprendre à quoi chaque ligne correspond, également bien me renseigner sur les GAN. aspect theorique plus. 
 visuellement j'aimerais obtenir aussi des résultats de gribouillages plus net.
