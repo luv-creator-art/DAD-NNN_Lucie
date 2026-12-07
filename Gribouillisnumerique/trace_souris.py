@@ -74,8 +74,9 @@ class Trace:                                     # liste de tous les points
 
             crayon.line((x1, y1, x2, y2), fill="black", width=EPAISSEUR)   # on trace un trait noir entre le point d'avant et le point actuel
 
-        image.save(self.nom_fichier())           # on enregistre l'image avec le nom donné par nom_fichier()
-        print("Image enregistrée :", self.nom_fichier(), "-", len(self.points), "points")   # message dans le terminal
+        nom_fichier = self.nom_fichier()
+        image.save(nom_fichier)                  # on enregistre l'image avec le nom donné par nom_fichier()
+        print("Image enregistrée :", nom_fichier, "-", len(self.points), "points")   # message dans le terminal
 
 
 # héritage : TraceDatee est une Trace (elle a tout ce qu'a une Trace : la liste de points, ajouter, dessiner...)
@@ -83,10 +84,12 @@ class Trace:                                     # liste de tous les points
 class TraceDatee(Trace):                         # (Trace) entre parenthèses = TraceDatee hérite de Trace
     def __init__(self):                          # fabrique une nouvelle trace datée
         super().__init__()                       # on fabrique d'abord une trace normale (liste de points vide)
-        self.debut = datetime.now().strftime("%Y-%m-%d_%Hh%M")   # puis on note la date et l'heure du début, ex : 2026-12-07_14h29
+        self.debut = datetime.now().strftime("%Y-%m-%d_%Hh%M%S_%f")
+        self.numero_image = 0
 
     def nom_fichier(self):                       # remplace le nom de fichier par défaut : ajoute la date pour ne jamais écraser une ancienne image
-        return NOM_FICHIER + "_" + self.debut + ".png"   # ex : trace_souris_2026-12-07_14h29.png
+        self.numero_image += 1
+        return NOM_FICHIER + "_" + self.debut + "_" + str(self.numero_image) + ".png"
 
 
 # fonctions
