@@ -66,87 +66,80 @@ class Trace:                                     # liste de tous les points
             avant = self.points[i - 1]       # le point avant est le point précédent dans la liste
             apres = self.points[i]           # le point après est le point actuel dans la liste
 
-            x1 = avant.x - gauche + MARGE    # 
+            # on recale les positions sur la feuille : on les mesure depuis le coin de l'image recadrée, + la marge
+            x1 = avant.x - gauche + MARGE
             y1 = avant.y - haut + MARGE
             x2 = apres.x - gauche + MARGE
             y2 = apres.y - haut + MARGE
 
-            crayon.line((x1, y1, x2, y2), fill="black", width=EPAISSEUR)
+            crayon.line((x1, y1, x2, y2), fill="black", width=EPAISSEUR)   # on trace un trait noir entre le point d'avant et le point actuel
 
-        image.save(self.nom_fichier())
-        print("Image enregistrée :", self.nom_fichier(), "-", len(self.points), "points")
-
-
-# HÉRITAGE (bonus) : TraceDatee a tout ce qu'a une Trace,
-# mais POLYMORPHISME : elle donne un autre nom à son fichier (avec la date).
-class TraceDatee(Trace):
-    def __init__(self):
-        super().__init__()
-        self.debut = datetime.now().strftime("%Y-%m-%d_%Hh%M")
-
-    def nom_fichier(self):
-        return NOM_FICHIER + "_" + self.debut + ".png"
+        image.save(self.nom_fichier())           # on enregistre l'image avec le nom donné par nom_fichier()
+        print("Image enregistrée :", self.nom_fichier(), "-", len(self.points), "points")   # message dans le terminal
 
 
-# ---------- 5. FONCTIONS ----------
+# héritage : TraceDatee est une Trace (elle a tout ce qu'a une Trace : la liste de points, ajouter, dessiner...)
+# polymorphisme : elle a sa propre version de nom_fichier, qui ajoute la date au nom de l'image
+class TraceDatee(Trace):                         # (Trace) entre parenthèses = TraceDatee hérite de Trace
+    def __init__(self):                          # fabrique une nouvelle trace datée
+        super().__init__()                       # on fabrique d'abord une trace normale (liste de points vide)
+        self.debut = datetime.now().strftime("%Y-%m-%d_%Hh%M")   # puis on note la date et l'heure du début, ex : 2026-12-07_14h29
 
-def lire_position(souris):
-    """Fonction avec un paramètre et une valeur de retour."""
-    x, y = souris.position
-    return Point(x, y)
+    def nom_fichier(self):                       # remplace le nom de fichier par défaut : ajoute la date pour ne jamais écraser une ancienne image
+        return NOM_FICHIER + "_" + self.debut + ".png"   # ex : trace_souris_2026-12-07_14h29.png
 
 
-def doit_arreter(debut):
-    """Renvoie True si la durée maximum est dépassée."""
-    if DUREE_MAX == 0:
+# fonctions
+
+def lire_position(souris):                       # lit la position de la souris et la renvoie sous forme de point
+    x, y = souris.position                       # souris.position donne deux nombres : x et y
+    return Point(x, y)                           # on fabrique un point avec ces deux nombres et on le renvoie
+
+
+def doit_arreter(debut):                         # dit si le programme doit s'arrêter (True) ou continuer (False)
+    if DUREE_MAX == 0:                           # si DUREE_MAX vaut 0, il n'y a pas de limite : on ne s'arrête jamais tout seul
         return False
-    return time.time() - debut > DUREE_MAX
+    return time.time() - debut > DUREE_MAX       # sinon : est-ce que le temps écoulé (maintenant - début) dépasse la durée max ?
 
 
-def enregistrer(trace):
+def enregistrer(trace):                          # demande à la trace de se dessiner et de s'enregistrer en image
     trace.dessiner()
 
 
-def lancer():
-    souris = mouse.Controller()
-    trace = TraceDatee()
-    debut = time.time()
-    tours = 0
+def lancer():                                    # la fonction principale : c'est elle qui fait tourner tout le programme
+    souris = mouse.Controller()                  # on se connecte à la souris de l'ordinateur
+    trace = TraceDatee()                         # on fabrique une nouvelle trace vide (avec la date)
+    debut = time.time()                          # on note l'heure de départ (pour DUREE_MAX)
+    tours = 0                                    # compteur de tours, à 0 au départ
     print("Enregistrement en cours... Utilise ton ordinateur normalement.")
     print("Pour arrêter : Ctrl + C dans ce terminal.")
 
-    try:
-        # 3. BOUCLE WHILE : tourne tant qu'on ne l'arrête pas
-        while True:
-            tours = tours + 1
+    try:                                         # "essaie" de faire tourner la boucle ; si on fait Ctrl + C, on saute directement à "except"
+        while True:                              # boucle infinie : elle tourne tant qu'on ne l'arrête pas
+            tours = tours + 1                    # un tour de plus
 
-            # 3. BREAK : on sort de la boucle si la durée max est atteinte
-            if doit_arreter(debut):
+            if doit_arreter(debut):              # si la durée max est atteinte...
                 print("Durée maximum atteinte.")
-                break
+                break                            # ...on sort de la boucle
 
-            # Sauvegarde automatique de temps en temps (% = reste de la division)
-            if tours % SAUVEGARDE_AUTO == 0:
-                enregistrer(trace)
+            if tours % SAUVEGARDE_AUTO == 0:     # tous les 1500 tours (% = reste de la division : 0 quand c'est un multiple de 1500)
+                enregistrer(trace)               # on enregistre l'image, au cas où le programme planterait
 
-            time.sleep(INTERVALLE)
-            nouveau = trace.ajouter(lire_position(souris))
+            time.sleep(INTERVALLE)               # on attend 0,02 s
+            nouveau = trace.ajouter(lire_position(souris))   # on lit la souris et on essaie d'ajouter le point : True si ajouté, False sinon
 
-            # 3. CONTINUE : si la souris n'a pas bougé, on passe au tour suivant
-            if not nouveau:
-                continue
+            if not nouveau:                      # si le point n'a pas été ajouté (la souris n'a pas bougé)...
+                continue                         # ...on passe directement au tour suivant
 
-            # Ce message ne s'affiche que quand la souris a bougé
-            if len(trace.points) % 500 == 0:
-                print(len(trace.points), "points enregistrés")
+            if len(trace.points) % 500 == 0:     # tous les 500 points enregistrés...
+                print(len(trace.points), "points enregistrés")   # ...on affiche un message dans le terminal
 
-    except KeyboardInterrupt:
-        # Ctrl + C arrive ici
-        print("\nArrêt demandé.")
+    except KeyboardInterrupt:                    # quand on fait Ctrl + C, Python arrive ici au lieu de planter
+        print("\nArrêt demandé.")                # \n = saut de ligne
 
-    enregistrer(trace)
+    enregistrer(trace)                           # à la fin (Ctrl + C ou durée max), on enregistre l'image finale
 
 
-# Le programme démarre ici
+# le programme démarre ici : quand on tape "python trace_souris.py", Python lance la fonction lancer()
 if __name__ == "__main__":
     lancer()
