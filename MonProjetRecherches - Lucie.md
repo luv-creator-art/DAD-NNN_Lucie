@@ -1,6 +1,37 @@
 # Projet Nouvelles Narrations Numériques
 
 ## Gribouillis
+### 07/12/2026
+J'ai réfléchis à l'accrochage 
+je me suis en premier lieu rensignée sur des artistes qui exposent leur recherche comme 
+- **Anna Ridler** (*Myriad (Tulips)*, *Mosaic Virus*) : elle expose son jeu de données comme une œuvre, en une immense grille de photos sur un mur noir, et à côté, en grand, les images générées par l'IA.
+<img src="img/mosaicvirus2.jpg.avif" alt="Logo Markdown" width="300">
+<img src="img/mosaicvirus1.jpg" alt="Logo Markdown" width="300">
+
+- **Aby Warburg** (*Atlas Mnemosyne*) : des panneaux où l'on rapproche des images pour faire apparaître des liens.
+<img src="img/atlasmnemosyne.jpeg" alt="Logo Markdown" width="300">
+
+ma premiere idée d'accrochage
+<img src="img/accrochage1.jpeg" alt="Logo Markdown" width="400">
+
+le problème que j'ai rencontré en premier lieu est que je dispose de deux feuilles de 60 par 90 et 70 feuilles a5 ppour le dataset ça ne rentre pas du tout
+
+<img src="img/problème.jpeg" alt="Logo Markdown" width="400"> il faut que je les recadre mais ça donne des resultats qui ne me conviennent pas et je ne veux pas couper mes premieres experiences 
+
+<img src="img/testdataset2.png" alt="Logo Markdown" width="300"> 
+
+ou
+
+<img src="img/testdataset1.png" alt="Logo Markdown" width="200"> 
+
+je vais donc les recadrer informatiquement et les imprimer je garde les originaux entiers sur la table pour qu'on puisse voir le vrai trait.
+Le passage de l'original à l'impression devient une partie du propos la machine ne voit jamais le vrai geste seulement sa version numérisée.
+
+<img src="img/solutionfinale.png" alt="Logo Markdown" width="400"> 
+
+après je me suis dit que je n'aurais pas forcément un endroit en angle donc une autre version d'accrochage sur un seul mur 
+<img src="img/accrochage2.jpeg" alt="Logo Markdown" width="400">
+
 
 ### 04/12/2026
 Aujourd'hui je vais commencer à recolter des gribouillis numérique dans la continuité de mon travail de recherche. comme je le disais pour un potentiel deuxième projet, depuis que nous avons des ordinateurs en classe nous avons moins tendance à gribouiller. 
