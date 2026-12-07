@@ -127,6 +127,7 @@ def lancer():                                    # la fonction principale : c'es
 
             if tours % SAUVEGARDE_AUTO == 0:     # tous les 1500 tours (% = reste de la division : 0 quand c'est un multiple de 1500)
                 enregistrer(trace)               # on enregistre l'image, au cas où le programme planterait
+                trace.points.clear()             # on repart avec un dessin neuf pour les 30 prochaines secondes
 
             time.sleep(INTERVALLE)               # on attend 0,02 s
             nouveau = trace.ajouter(lire_position(souris))   # on lit la souris et on essaie d'ajouter le point : True si ajouté, False sinon

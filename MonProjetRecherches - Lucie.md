@@ -32,6 +32,18 @@ Le passage de l'original à l'impression devient une partie du propos la machine
 après je me suis dit que je n'aurais pas forcément un endroit en angle donc une autre version d'accrochage sur un seul mur 
 <img src="img/accrochage2.jpeg" alt="Logo Markdown" width="400">
 
+j'ai rajouté le code pour garder la trace de la souris il fonctionne dans le terminal et pour le lancer on appelle le dossier on lance l'espace de travai puis on appelle le python 
+<img src="img/lancementtracesouris.png" alt="Logo Markdown" width="400">
+
+j'ai eu une erreur lorsque j'ai lancé l'enregistrement toutes les 30 sec ça enregistrait l'image mais elle s'appellait pareil donc elles se remplaçaient. 
+J'ai du changer des lignes 
+
+les resultats : <img src="Gribouillisnumerique/trace_souris_2026-12-07_15h0610_526748_1.png" alt="Logo Markdown" width="400">
+<img src="Gribouillisnumerique/trace_souris_2026-12-07_15h0610_526748_2.png" alt="Logo Markdown" width="400">
+<img src="Gribouillisnumerique/trace_souris_2026-12-07_15h0610_526748_3.png" alt="Logo Markdown" width="400">
+
+en fait elles s'ajoutent les unes par dessus les autres 
+problème réglé
 
 ### 04/12/2026
 Aujourd'hui je vais commencer à recolter des gribouillis numérique dans la continuité de mon travail de recherche. comme je le disais pour un potentiel deuxième projet, depuis que nous avons des ordinateurs en classe nous avons moins tendance à gribouiller. 
