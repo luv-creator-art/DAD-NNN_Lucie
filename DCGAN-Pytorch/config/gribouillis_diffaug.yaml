@@ -1,0 +1,32 @@
+dataset_params:
+  im_path: 'data/gribouillis'   # le dossier où sont mes gribouillis
+  im_ext : 'jpg'
+  im_channels : 1
+  im_size : 128  # Résolution des images d'entraînement et de sortie.
+  name : 'celeb'
+
+model_params:
+  latent_dim : 100
+  # Une étape supplémentaire permet au générateur d'atteindre 128 x 128.
+  generator_channels : [ 256, 128, 64, 32, 16 ]
+  generator_kernels : [ 4,4,4,4,4,4 ]
+  generator_strides : [ 2,2,2,2,2,2 ]
+  generator_paddings : [ 0,1,1,1,1,1 ]
+  generator_output_paddings : [ 0,0,0,0,0,0 ]
+  # Une étape supplémentaire permet au discriminateur d'analyser du 128 x 128.
+  discriminator_channels: [ 32, 64, 128, 256, 512 ]
+  discriminator_kernels: [ 4,4,4,4,4,4 ]
+  discriminator_strides: [ 2,2,2,2,2,2 ]
+  discriminator_paddings: [ 1,1,1,1,1,0 ]
+
+train_params:
+  task_name: 'task_gribouillis_nb_128_diffaug'  # Même réglages que gribouillis.yaml + DiffAugment, pour comparer.
+  batch_size: 14
+  num_epochs: 600  # Nombre de passages complets sur les données.
+  num_samples : 1  # Générer une image par sauvegarde.
+  save_sample_steps : 20  # Sauvegarder toutes les 20 étapes d'entraînement.
+  lr_generator: 0.0002
+  lr_discriminator: 0.00005
+  ckpt_name: 'gribouillis_nb_ckpt.pth'   # le nom du fichier où l'IA garde ce qu'elle a appris
+  # DiffAugment (model/diffaugment.py) : color, translation, cutout. Retirer des mots pour en désactiver.
+  diffaugment: 'color,translation,cutout'

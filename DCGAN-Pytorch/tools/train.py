@@ -7,6 +7,7 @@ import torchvision
 from tqdm import tqdm
 from torch.optim import Adam
 from model.dcgan import Generator, Discriminator
+from model.diffaugment import diff_augment
 from dataset.mnist_dataset import MnistDataset
 from dataset.celeb_dataset import CelebDataset
 from torch.utils.data import DataLoader
@@ -92,6 +93,12 @@ def train(args):
     
     # Criterion is bcewithlogits hence no sigmoid in discriminator
     criterion = torch.nn.BCEWithLogitsLoss()
+
+    # DiffAugment : mêmes augmentations sur vraies et fausses images avant le discriminateur.
+    # Absent de la config (ou vide) = désactivé, les anciennes configs ne changent pas.
+    diffaug_policy = train_config.get('diffaugment', '')
+    if diffaug_policy:
+        print('DiffAugment actif : {}'.format(diffaug_policy))
     
     # Run training
     steps = 0
@@ -114,8 +121,8 @@ def train(args):
             real_label = torch.ones((batch_size, 1), device=device)
             fake_label = torch.zeros((batch_size, 1), device=device)
             
-            disc_real_pred = discriminator(real_ims)
-            disc_fake_pred = discriminator(fake_ims.detach())
+            disc_real_pred = discriminator(diff_augment(real_ims, diffaug_policy))
+            disc_fake_pred = discriminator(diff_augment(fake_ims.detach(), diffaug_policy))
             disc_real_loss = criterion(disc_real_pred.reshape(-1), real_label.reshape(-1))
             mean_real_dis_preds.append(torch.nn.Sigmoid()(disc_real_pred).mean().item())
             
@@ -130,7 +137,7 @@ def train(args):
             optimizer_generator.zero_grad()
             fake_im_noise = torch.randn((batch_size, model_config['latent_dim']), device=device)
             fake_ims = generator(fake_im_noise)
-            disc_fake_pred = discriminator(fake_ims)
+            disc_fake_pred = discriminator(diff_augment(fake_ims, diffaug_policy))
             gen_fake_loss = criterion(disc_fake_pred.reshape(-1), real_label.reshape(-1))
             gen_fake_loss.backward()
             optimizer_generator.step()
