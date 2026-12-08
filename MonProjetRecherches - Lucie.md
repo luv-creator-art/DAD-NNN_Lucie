@@ -3,7 +3,7 @@
 ## Gribouillis
 
 ### 08/12/2026 
-je vais essayer d'obtenir des résultats en plus haute définition plus grandes tailles car pour le moment les plus satisfaisantes sont en 128 par 128 px ce qui est petit oeu de détails 
+je vais essayer d'obtenir des résultats en plus haute définition plus grandes tailles car pour le moment les plus satisfaisantes sont en 128 par 128 px ce qui est petit peu de détails 
 aspect theorique aussi 
 
 ### 07/12/2026
