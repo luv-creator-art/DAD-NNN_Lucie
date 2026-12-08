@@ -63,7 +63,9 @@ def train(args):
                                   conv_channels=model_config['discriminator_channels'],
                                   kernels=model_config['discriminator_kernels'],
                                   strides=model_config['discriminator_strides'],
-                                  paddings=model_config['discriminator_paddings']).to(device)
+                                  paddings=model_config['discriminator_paddings'],
+                                  # 'spectral' ou 'batch' (par défaut, comportement d'origine).
+                                  norm=model_config.get('discriminator_norm', 'batch')).to(device)
     generator.train()
     discriminator.train()
     

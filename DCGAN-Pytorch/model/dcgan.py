@@ -55,24 +55,38 @@ class Discriminator(nn.Module):
     """
     
     def __init__(self, im_size, im_channels,
-                 conv_channels, kernels, strides, paddings):
+                 conv_channels, kernels, strides, paddings,
+                 norm='batch'):
         super().__init__()
         self.img_size = im_size
         self.im_channels = im_channels
         activation = nn.LeakyReLU()
         layers_dim = [self.im_channels] + conv_channels + [1]
-        self.layers = nn.ModuleList([
-            nn.Sequential(
-                nn.Conv2d(layers_dim[i], layers_dim[i + 1],
-                          kernel_size=kernels[i],
-                          stride=strides[i],
-                          padding=paddings[i],
-                          bias=False if i != 0 else True),
-                nn.BatchNorm2d(layers_dim[i + 1]) if i != len(layers_dim) - 2 and i != 0 else nn.Identity(),
-                activation if i != len(layers_dim) - 2 else nn.Identity()
-            )
-            for i in range(len(layers_dim) - 1)
-        ])
+        last = len(layers_dim) - 2
+        layers = []
+        for i in range(len(layers_dim) - 1):
+            if norm == 'spectral':
+                # Spectral norm : limite la "force" de chaque couche du discriminateur.
+                # Ne dépend pas de la taille du batch, contrairement au BatchNorm
+                # (instable avec 2 images par lot). Le biais remplace celui du BatchNorm.
+                conv = nn.utils.parametrizations.spectral_norm(
+                    nn.Conv2d(layers_dim[i], layers_dim[i + 1],
+                              kernel_size=kernels[i], stride=strides[i],
+                              padding=paddings[i], bias=True))
+                norm_layer = nn.Identity()
+            else:
+                conv = nn.Conv2d(layers_dim[i], layers_dim[i + 1],
+                                 kernel_size=kernels[i],
+                                 stride=strides[i],
+                                 padding=paddings[i],
+                                 bias=False if i != 0 else True)
+                norm_layer = nn.BatchNorm2d(layers_dim[i + 1]) if i != last and i != 0 else nn.Identity()
+            layers.append(nn.Sequential(
+                conv,
+                norm_layer,
+                activation if i != last else nn.Identity()
+            ))
+        self.layers = nn.ModuleList(layers)
     
     def forward(self, x):
         out = x
