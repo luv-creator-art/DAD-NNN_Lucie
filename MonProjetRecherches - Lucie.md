@@ -4,7 +4,21 @@
 
 ### 08/12/2026 
 je vais essayer d'obtenir des résultats en plus haute définition plus grandes tailles car pour le moment les plus satisfaisantes sont en 128 par 128 px ce qui est petit peu de détails 
-aspect theorique aussi 
+installation claude code sur le terminal de mon ordi c'est la même chose que Claude dans navigateur mais au lieu de juste m'expliquer quoi faire il travaille directement dans mon dossier peut lire mes fichiers, les modif et lancer des commandes tout seul. 
+
+j'ai d'abord utilisé un outil qui s'appelle graphify qui fait une sorte de carte de mon projet pour voir comment les fichiers sont reliés entre eux. 
+ensuite je lui ai expliqué mon projet et je lui ai demandé comment avoir des gribouillis plus grands et de meilleure qualité et il m'a expliqué que le problème c'est surtout que j'ai seulement 70 images du coup le détective finit par les apprendre par cœur et le faussaire n'arrive plus à progresser. il m'a proposé plusieurs pistes et j'ai décidé de les tester une par une.
+
+1 première c'est DiffAugment ça modifie un peu les images au hasard avant que le détective les regarde pour qu'il ait plus de mal à les retenir. 2 deuxième c'est la spectral norm c'est une autre façon d'empêcher le détective de devenir trop fort. À chaque fois il a créé une nouvelle config pour garder mes anciens essais et moi j'ai lancé les entraînements et regardé les résultats. le dernier a tourné 600 fois sur mes images et m'a donné 149 images. 
+Les images sont en 128px pour la diffaugment les résultats sont pas mal plus variés qu'avant mais ce ne sont pas des traits précis 
+<img src="DCGAN-Pytorch/task_gribouillis_nb_128_diffaug/samples/133.png" alt="Logo Markdown" width="300">
+
+pour la normalisatiom spectrale il fait des pattern qu'il reprend des points par exemple 
+
+<img src="DCGAN-Pytorch/task_gribouillis_nb_128_sn/samples/144.png" alt="Logo Markdown" width="300">
+
+finalement le dernier essai en 256 px marche mieux que les version de claude caude il fait un trait plus precis 
+<img src="DCGAN-Pytorch/task_gribouillis_nb_256/samples/313.png" alt="Logo Markdown" width="300">
 
 ### 07/12/2026
 J'ai réfléchis à l'accrochage 
