@@ -1,0 +1,30 @@
+dataset_params:
+  im_path: 'data/gribouillis'
+  im_ext: 'jpg'
+  im_channels: 1
+  im_size: 256
+  name: 'celeb'
+
+model_params:
+  latent_dim: 100
+  # Une etape de plus que le modele 128x128, pour atteindre 256x256.
+  generator_channels: [256, 256, 128, 64, 32, 16]
+  generator_kernels: [4, 4, 4, 4, 4, 4, 4]
+  generator_strides: [2, 2, 2, 2, 2, 2, 2]
+  generator_paddings: [0, 1, 1, 1, 1, 1, 1]
+  generator_output_paddings: [0, 0, 0, 0, 0, 0, 0]
+  # Sept reductions, de 256x256 a une prediction.
+  discriminator_channels: [16, 32, 64, 128, 256, 512]
+  discriminator_kernels: [4, 4, 4, 4, 4, 4, 4]
+  discriminator_strides: [2, 2, 2, 2, 2, 2, 2]
+  discriminator_paddings: [1, 1, 1, 1, 1, 1, 0]
+
+train_params:
+  task_name: 'task_gribouillis_nb_256'
+  batch_size: 2
+  num_epochs: 600
+  num_samples: 1
+  save_sample_steps: 35
+  lr_generator: 0.0002
+  lr_discriminator: 0.00005
+  ckpt_name: 'gribouillis_nb_ckpt.pth'

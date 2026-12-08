@@ -102,6 +102,7 @@ def train(args):
         discriminator_losses = []
         mean_real_dis_preds = []
         mean_fake_dis_preds = []
+
         for im in tqdm(mnist_loader):
             real_ims = im.float().to(device)
             batch_size = real_ims.shape[0]
@@ -147,7 +148,7 @@ def train(args):
                 generator.train()
             #############
             steps += 1
-        print('Finished epoch:{} | Generator Loss : {:.4f} | Discriminator Loss : {:.4f} | '
+            print('Finished epoch:{} | Generator Loss : {:.4f} | Discriminator Loss : {:.4f} | '
               'Discriminator real pred : {:.4f} | Discriminator fake pred : {:.4f}'.format(
             epoch_idx + 1,
             np.mean(generator_losses),
@@ -155,6 +156,7 @@ def train(args):
             np.mean(mean_real_dis_preds),
             np.mean(mean_fake_dis_preds),
         ))
+
         torch.save(generator.state_dict(), os.path.join(train_config['task_name'],
                                                         '_'.join(['generator', train_config['ckpt_name']])))
         torch.save(discriminator.state_dict(), os.path.join(train_config['task_name'],
