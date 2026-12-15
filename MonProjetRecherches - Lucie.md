@@ -4,7 +4,7 @@
 
 ← [Retour à l'accueil](README.md) · [Fiche pédagogique](FichePedagogique%20-%20Lucie.md)
 
-**Sommaire :** [12/12/2026](#15122026) · [11/12/2026](#11122026) · [08/12/2026](#08122026) · [07/12/2026](#07122026) · [04/12/2026](#04122026) · [02/12/2026](#02122026) · [01/12/2026](#01122026) · [30/11/2026](#30112026) · [28/11/2026](#28112026) · [27/11/2026](#27112026) · [25/11/2026](#25112026) · [24/11/2026](#24112026) · [23/11/2026](#2311)
+**Sommaire :** [Références en images](#références-en-images) · [12/12/2026](#12122026) · [11/12/2026](#11122026) · [08/12/2026](#08122026) · [07/12/2026](#07122026) · [04/12/2026](#04122026) · [02/12/2026](#02122026) · [01/12/2026](#01122026) · [30/11/2026](#30112026) · [28/11/2026](#28112026) · [27/11/2026](#27112026) · [25/11/2026](#25112026) · [24/11/2026](#24112026) · [23/11/2026](#23112026)
 
 ---
 
@@ -36,6 +36,10 @@ Je considère le pixel comme une qualité graphique de mon travail et pas comme 
 
 
 **Un lien avec la typographie.** Ça me rappelle les débuts de la typographie sur écran. Dans les années 1980 les écrans étaient en basse résolution et des designers ont choisi de dessiner directement avec le pixel. La contrainte est devenue grace à eux une esthétique. Je trouve que c'est un peu la même chose ici. 
+
+<img src="img/ref_crouwel_newalphabet.png" alt="New Alphabet de Wim Crouwel" width="250"> <img src="img/ref_kare_happymac.png" alt="Icône Happy Mac de Susan Kare" width="150">
+
+*À gauche : **Wim Crouwel**, New Alphabet (1967), un alphabet construit sur une grille pour les écrans cathodiques. À droite : **Susan Kare**, icône « Happy Mac » du Macintosh (1984), dessinée pixel par pixel. Images : Wikimedia Commons.*
 
 #### Est-ce encore un gribouillis ?
 
@@ -400,3 +404,38 @@ Pour le moment ref qu'on m'a donné, élément que je dois consulter ou ref lié
 - Machine à dessiner Jean Tinguely
 
 Prendre position par rapport au ref comment elles ont impacté mon travail
+
+---
+
+## Références en images
+
+**Vera Molnar**, *Interruptions à recouvrements* (1969). Des traits tracés par un programme sur une grille. 
+
+<img src="img/ref_molnar_interruptions.jpg" alt="Vera Molnar, Interruptions à recouvrements" width="500">
+
+*Image : Wikimedia Commons.*
+
+**Jean Tinguely**, *Méta-matic n° 1* (1959). Une machine à dessiner qui gribouille toute seule quand le public la met en marche.
+
+<img src="img/ref_tinguely_metamatic.jpg" alt="Jean Tinguely, Méta-matic n° 1" width="400">
+
+*Image : Centre Pompidou.*
+
+**Evan Roth**, *Graffiti Analysis* (2006). Le mouvement d'un graffeur est enregistré pendant qu'il trace son tag, puis projeté en grand sur un monument. 
+
+<img src="img/ref_evanroth_graffitianalysis.jpg" alt="Evan Roth, Graffiti Analysis" width="400">
+
+*Image : ACM SIGGRAPH Digital Art Archive.*
+
+**Claude Closky**, *De 1 à 1000 francs* (1993). Des centaines d'images publicitaires classées par prix et alignées sur un mur et *HORIZONTALEMENT, VERTICALEMENT* (2019)
+
+<img src="img/ref_closky_1a1000francs.jpg" alt="Claude Closky, De 1 à 1000 francs" width="500">
+
+
+<img src="img/closky2.jpg.webp" alt="Claude Closky, De 1 à 1000 francs" width="500">
+
+**Google Quick, Draw!** et les **captchas**. Ce sont des jeux ou des tests qui récoltent des dessins et des réponses humaines pour entraîner des réseaux de neurones, souvent sans que les gens y pensent. 
+
+<img src="img/ref_quickdraw.png" alt="Google Quick, Draw!" width="400"> <img src="img/ref_captcha.png" alt="Exemple de captcha" width="250">
+
+*Images : Wikimedia Commons.*
