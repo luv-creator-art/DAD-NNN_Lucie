@@ -1,0 +1,17 @@
+# Fichiers cachés du Mac
+.DS_Store
+
+# Environnements Python et fichiers temporaires
+.venv/
+__pycache__/
+
+# Poids des modèles entraînés (trop lourds pour GitHub)
+*.pth
+
+# Cache de graphify
+DCGAN-Pytorch/graphify-out/cache/
+
+# Vidéos (la vidéo de l accrochage est hébergée sur GitHub, lien dans la fiche)
+*.MOV
+*.mov
+*.mp4
