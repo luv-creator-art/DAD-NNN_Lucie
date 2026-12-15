@@ -88,7 +88,7 @@ j'ai pris l'habitude de préparer mon oral à l'avance pour être sûre de trouv
 
 Accrochage du **11/12/2026**. Plan de mise en espace :
 
-<img src="img/accrochage2.jpeg" alt="Plan d'accrochage sur un seul mur" width="500"> <img src="img/accrochage1.jpeg" alt="Plan d'accrochage en angle" width="300">
+<img src="img/accrochage2.jpeg" alt="Plan d'accrochage sur un seul mur" width="400"> <img src="img/accrochage1.jpeg" alt="Plan d'accrochage en angle" width="400">
 
 1. **Le dataset** les 70 gribouillis récoltés en grille sur un panneau noir 
 2. **Les étapes d'apprentissage**  les images du DCGAN, du bruit au trait dans l'ordre de l'entraînement
@@ -105,8 +105,8 @@ Accrochage du **11/12/2026**. Plan de mise en espace :
 #### L'accrochage final
 
 <img src="img/accrochage3.jpeg" alt="Accrochage final" width="400"> <img src="img/accrochage4.jpeg" alt="Accrochage final" width="400">
-<img src="img/accrochage5.jpeg" alt="Accrochage final" width="400"> <img src="img/accrochage6.jpeg" alt="Accrochage final" width="400">
-<img src="img/accrochage7.jpeg" alt="Accrochage final" width="400">
+<img src="img/accrochage5.jpeg" alt="Accrochage final" width="400"> 
+<img src="img/accrochage7.jpeg" alt="Accrochage final" width="400"> <img src="img/accrochage6.jpeg" alt="Accrochage final" width="400">
 
 #### Vidéo de l'accrochage
 
